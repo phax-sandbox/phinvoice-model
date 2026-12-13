@@ -22,7 +22,7 @@ Modules (only the ones that have content are in the reactor):
 - `phinvoice-model-bom` - Bill of Materials
 - `phinvoice-model-api` - the model in `com.helger.phinvoice.model`; depends on `en16931-basics` for
   `EEN16931Edition` / `EEN16931SyntaxKind`. `CPhinvoiceModelVersion` (package `com.helger.phinvoice`)
-  reads the filtered `phinvoice-model-version.properties`.
+  reads the filtered `phinvoice-model-version.properties` via `BuildVersionInfo` (ph-commons).
   - `com.helger.phinvoice.target`: `EPhinvoiceProfile` (Factur-X profiles MINIMUM ... EXTENDED) and
     `PhinvoiceExportTarget` (syntax kind × edition × profile, with the validity rules).
   - `com.helger.phinvoice.term`: `PhinvoiceTermRegistry` with `PhinvoiceTerm` /

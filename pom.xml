@@ -58,7 +58,7 @@
   </developers>
 
   <properties>
-    <ph-commons.version>12.7.1</ph-commons.version>
+    <ph-commons.version>12.9.2</ph-commons.version>
     <ph-cii.version>4.1.4</ph-cii.version>
     <ph-ubl.version>10.3.0</ph-ubl.version>
     <en16931-basics.version>1.1.0</en16931-basics.version>

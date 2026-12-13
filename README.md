@@ -37,6 +37,7 @@ mvn clean install
 # News and noteworthy
 
 v0.1.0 - work in progress
+* Requires at least ph-commons 12.9.2
 * Initial version with the EN 16931 model (2017 and 2026 editions) in `phinvoice-model-api`, taken
   over from the phlox intermediate model
 * Added the term registry `PhinvoiceTermRegistry` with all BG / BT of EN 16931:2017 and EN 16931:2026 and all BG-X / BT-X of Factur-X 1.09.2 EXTENDED
