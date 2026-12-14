@@ -30,92 +30,14 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.en16931.basics.EEN16931DateFormatCode;
 import com.helger.en16931.basics.codelist.EN16931CodeLists;
-import com.helger.phinvoice.model.PhinvoiceAttachment;
-import com.helger.phinvoice.model.PhinvoiceBuyer;
-import com.helger.phinvoice.model.PhinvoiceContact;
-import com.helger.phinvoice.model.PhinvoiceCreditTransfer;
-import com.helger.phinvoice.model.PhinvoiceDeliveryInformation;
-import com.helger.phinvoice.model.PhinvoiceDirectDebit;
-import com.helger.phinvoice.model.PhinvoiceDocumentAllowance;
-import com.helger.phinvoice.model.PhinvoiceDocumentCharge;
-import com.helger.phinvoice.model.PhinvoiceDocumentTotals;
-import com.helger.phinvoice.model.PhinvoiceEarlyPaymentDiscount;
-import com.helger.phinvoice.model.PhinvoiceIdentifier;
-import com.helger.phinvoice.model.PhinvoiceInvoice;
-import com.helger.phinvoice.model.PhinvoiceInvoiceLine;
-import com.helger.phinvoice.model.PhinvoiceInvoiceNote;
-import com.helger.phinvoice.model.PhinvoiceInvoicingPeriod;
-import com.helger.phinvoice.model.PhinvoiceItem;
-import com.helger.phinvoice.model.PhinvoiceItemAttribute;
-import com.helger.phinvoice.model.PhinvoiceItemClassification;
-import com.helger.phinvoice.model.PhinvoiceLatePaymentPenalty;
-import com.helger.phinvoice.model.PhinvoiceLineAllowance;
-import com.helger.phinvoice.model.PhinvoiceLineCharge;
-import com.helger.phinvoice.model.PhinvoiceLineDelivery;
-import com.helger.phinvoice.model.PhinvoiceLinePrecedingInvoiceRef;
-import com.helger.phinvoice.model.PhinvoiceLineVat;
-import com.helger.phinvoice.model.PhinvoicePayee;
-import com.helger.phinvoice.model.PhinvoicePaymentCard;
-import com.helger.phinvoice.model.PhinvoicePaymentInstructions;
-import com.helger.phinvoice.model.PhinvoicePaymentTerms;
-import com.helger.phinvoice.model.PhinvoicePostalAddress;
-import com.helger.phinvoice.model.PhinvoicePrecedingInvoiceRef;
-import com.helger.phinvoice.model.PhinvoicePriceDetails;
-import com.helger.phinvoice.model.PhinvoiceSeller;
-import com.helger.phinvoice.model.PhinvoiceSellerTaxRepresentative;
-import com.helger.phinvoice.model.PhinvoiceSupportingDocument;
-import com.helger.phinvoice.model.PhinvoiceThirdPartyCharge;
-import com.helger.phinvoice.model.PhinvoiceVatBreakdown;
+import com.helger.phinvoice.model.*;
 import com.helger.phinvoice.write.PhinvoiceExtendedTermReporter;
 import com.helger.phinvoice.write.PhinvoiceTermFilter;
 
 import un.unece.uncefact.data.standard.cii.d25a.CrossIndustryInvoiceType;
 import un.unece.uncefact.data.standard.cii.d25a.qdt.AllowanceChargeReasonCodeType;
 import un.unece.uncefact.data.standard.cii.d25a.qdt.FormattedDateTimeType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.CreditorFinancialAccountType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.CreditorFinancialInstitutionType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.DebtorFinancialAccountType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.DebtorFinancialInstitutionType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.DocumentContextParameterType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.DocumentLineDocumentType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.ExchangedDocumentContextType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.ExchangedDocumentType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.FinancialAdjustmentType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.HeaderTradeAgreementType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.HeaderTradeDeliveryType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.HeaderTradeSettlementType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.LegalOrganizationType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.LineTradeAgreementType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.LineTradeDeliveryType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.LineTradeSettlementType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.NoteType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.ProcuringProjectType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.ProductCharacteristicType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.ProductClassificationType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.ReferencedDocumentType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.SpecifiedPeriodType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.SupplyChainEventType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.SupplyChainTradeLineItemType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.SupplyChainTradeTransactionType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TaxRegistrationType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeAccountingAccountType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeAddressType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeAllowanceChargeType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeContactType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeCountryType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeCurrencyExchangeType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradePartyType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradePaymentDiscountTermsType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradePaymentPenaltyTermsType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradePaymentTermsType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradePriceType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeProductType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeSettlementFinancialCardType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeSettlementHeaderMonetarySummationType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeSettlementLineMonetarySummationType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeSettlementPaymentMeansType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.TradeTaxType;
-import un.unece.uncefact.data.standard.cii.d25a.rabie.UniversalCommunicationType;
+import un.unece.uncefact.data.standard.cii.d25a.rabie.*;
 import un.unece.uncefact.data.standard.cii.d25a.udt.AmountType;
 import un.unece.uncefact.data.standard.cii.d25a.udt.BinaryObjectType;
 import un.unece.uncefact.data.standard.cii.d25a.udt.CodeType;
@@ -124,21 +46,22 @@ import un.unece.uncefact.data.standard.cii.d25a.udt.DateType;
 import un.unece.uncefact.data.standard.cii.d25a.udt.IDType;
 import un.unece.uncefact.data.standard.cii.d25a.udt.IndicatorType;
 import un.unece.uncefact.data.standard.cii.d25a.udt.MeasureType;
-import un.unece.uncefact.data.standard.cii.d25a.udt.PercentType;
 import un.unece.uncefact.data.standard.cii.d25a.udt.QuantityType;
 import un.unece.uncefact.data.standard.cii.d25a.udt.TextType;
 
 /**
  * Writes a {@link PhinvoiceInvoice} as CII D25A, for the target EN 16931:2026. It is the inverse of
  * {@link CiiD25AInvoiceReader}. Every value goes through the {@link PhinvoiceTermFilter}, so only
- * the terms that the target allows are written and all other values are reported.
- * Package-private worker of {@link CiiInvoiceWriter}.
+ * the terms that the target allows are written and all other values are reported. Package-private
+ * worker of {@link CiiInvoiceWriter}.
  *
  * @author Philip Helger
  */
 final class CiiD25AInvoiceWriter
 {
-  /** The list agency of the UNTDID code lists (UN/ECE), a syntax constant of the non-VAT tax codes */
+  /**
+   * The list agency of the UNTDID code lists (UN/ECE), a syntax constant of the non-VAT tax codes
+   */
   private static final String LIST_AGENCY_ID_UNECE = "6";
 
   /** The tax type code of all VAT taxes (BT-95-1, BT-102-1, BT-118-1, BT-151-1) */
@@ -149,7 +72,7 @@ final class CiiD25AInvoiceWriter
 
   /** The formatter of format code 208 (BT-2 with BT-166) */
   private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern (EEN16931DateFormatCode.CCYYMMDDHHMMSSZHHMM.getJavaPattern (),
-                                                                                           Locale.ROOT);
+                                                                                            Locale.ROOT);
 
   private final PhinvoiceTermFilter m_aFilter;
   private final boolean m_bRaw;
@@ -406,12 +329,13 @@ final class CiiD25AInvoiceWriter
                                          "BT-40"));
     _electronicAddress (aSeller.getElectronicAddress (), "BT-34", ret);
     if (m_aFilter.use ("BT-31", aSeller.getVatIdentifier ()))
-      _taxRegistration (aSeller.getVatIdentifier (), CiiD25AInvoiceReader.TAX_SCHEME_VAT, ret);
+      _taxRegistration (aSeller.getVatIdentifier (), AbstractCiiInvoiceReader.TAX_SCHEME_VAT, ret);
     if (m_aFilter.use ("BT-32", aSeller.getTaxRegistration ()))
     {
       // BT-32-1 - "FC" if there is none
-      final String sSchemeID = m_aFilter.use ("BT-32-1", aSeller.getTaxRegistrationSchemeID ()) ? aSeller.getTaxRegistrationSchemeID ()
-                                                                                                 : TAX_SCHEME_FC;
+      final String sSchemeID = m_aFilter.use ("BT-32-1", aSeller.getTaxRegistrationSchemeID ()) ? aSeller
+                                                                                                         .getTaxRegistrationSchemeID ()
+                                                                                                : TAX_SCHEME_FC;
       _taxRegistration (aSeller.getTaxRegistration (), sSchemeID, ret);
     }
     m_aFilter.dropAdditionalTerms (aSeller.additionalTerms ());
@@ -444,7 +368,7 @@ final class CiiD25AInvoiceWriter
                                          "BT-55"));
     _electronicAddress (aBuyer.getElectronicAddress (), "BT-49", ret);
     if (m_aFilter.use ("BT-48", aBuyer.getVatIdentifier ()))
-      _taxRegistration (aBuyer.getVatIdentifier (), CiiD25AInvoiceReader.TAX_SCHEME_VAT, ret);
+      _taxRegistration (aBuyer.getVatIdentifier (), AbstractCiiInvoiceReader.TAX_SCHEME_VAT, ret);
     m_aFilter.dropAdditionalTerms (aBuyer.additionalTerms ());
     return ret;
   }
@@ -486,7 +410,7 @@ final class CiiD25AInvoiceWriter
                                          "BT-68",
                                          "BT-69"));
     if (m_aFilter.use ("BT-63", aTaxRep.getVatIdentifier ()))
-      _taxRegistration (aTaxRep.getVatIdentifier (), CiiD25AInvoiceReader.TAX_SCHEME_VAT, ret);
+      _taxRegistration (aTaxRep.getVatIdentifier (), AbstractCiiInvoiceReader.TAX_SCHEME_VAT, ret);
     return ret;
   }
 
@@ -522,7 +446,9 @@ final class CiiD25AInvoiceWriter
       {
         // BT-2 and BT-166 share one element with format code 208
         final OffsetTime aTime = aInvoice.getIssueTime ();
-        final OffsetDateTime aDT = OffsetDateTime.of (aInvoice.getIssueDate (), aTime.toLocalTime (), aTime.getOffset ());
+        final OffsetDateTime aDT = OffsetDateTime.of (aInvoice.getIssueDate (),
+                                                      aTime.toLocalTime (),
+                                                      aTime.getOffset ());
         final DateTimeType.DateTimeString aDTS = new DateTimeType.DateTimeString (DATE_TIME_FORMATTER.format (aDT));
         aDTS.setFormat (EEN16931DateFormatCode.CCYYMMDDHHMMSSZHHMM.getID ());
         final DateTimeType aDTT = new DateTimeType ();
@@ -567,7 +493,9 @@ final class CiiD25AInvoiceWriter
     if (!m_aFilter.use ("BT-122", aDoc.getReference ()))
     {
       if (aDoc.getReference () == null && !aDoc.isEmpty ())
-        m_aFilter.drop ("BG-24", aDoc.getDescription (), "the mandatory supporting document reference (BT-122) is missing");
+        m_aFilter.drop ("BG-24",
+                        aDoc.getDescription (),
+                        "the mandatory supporting document reference (BT-122) is missing");
       return;
     }
 
@@ -600,7 +528,8 @@ final class CiiD25AInvoiceWriter
     for (final PhinvoiceIdentifier aBuyerRef : aInvoice.buyerReferences ())
       if (_useIdentifier (aBuyerRef, "BT-10", "BT-10-1"))
         ret.addBuyerReferenceID (_id (aBuyerRef.getValue (),
-                                      m_aFilter.use ("BT-10-1", aBuyerRef.getSchemeID ()) ? aBuyerRef.getSchemeID () : null));
+                                      m_aFilter.use ("BT-10-1", aBuyerRef.getSchemeID ()) ? aBuyerRef.getSchemeID ()
+                                                                                          : null));
     ret.setSellerTradeParty (_seller (aInvoice.getSeller ()));
     ret.setBuyerTradeParty (_buyer (aInvoice.getBuyer ()));
     ret.setSellerTaxRepresentativeTradeParty (_taxRepresentative (aInvoice.getSellerTaxRepresentative ()));
@@ -629,8 +558,8 @@ final class CiiD25AInvoiceWriter
       // BT-11-1 is mandatory in CII: without a project name BT-11 is repeated
       final ProcuringProjectType aProject = new ProcuringProjectType ();
       aProject.setID (aInvoice.getProjectReference ());
-      aProject.setName (m_aFilter.use ("BT-11-1", aInvoice.getProjectName ()) ? aInvoice.getProjectName ()
-                                                                              : aInvoice.getProjectReference ());
+      aProject.setName (m_aFilter.use ("BT-11-1", aInvoice.getProjectName ()) ? aInvoice.getProjectName () : aInvoice
+                                                                                                                     .getProjectReference ());
       ret.setSpecifiedProcuringProject (aProject);
     }
     else
@@ -662,7 +591,10 @@ final class CiiD25AInvoiceWriter
                                          aAddressTerms[4],
                                          aAddressTerms[5],
                                          aAddressTerms[6]));
-    if (ret.getID ().isEmpty () && ret.getGlobalID ().isEmpty () && ret.getName () == null && ret.getPostalTradeAddress () == null)
+    if (ret.getID ().isEmpty () &&
+        ret.getGlobalID ().isEmpty () &&
+        ret.getName () == null &&
+        ret.getPostalTradeAddress () == null)
       return null;
     return ret;
   }
@@ -681,7 +613,13 @@ final class CiiD25AInvoiceWriter
                                         "BT-70",
                                         "BT-71",
                                         "BG-15",
-                                        new String [] { "BT-75", "BT-76", "BT-165", "BT-77", "BT-78", "BT-79", "BT-80" }));
+                                        new String [] { "BT-75",
+                                                        "BT-76",
+                                                        "BT-165",
+                                                        "BT-77",
+                                                        "BT-78",
+                                                        "BT-79",
+                                                        "BT-80" }));
       if (m_aFilter.use ("BT-72", aDI.getActualDeliveryDate ()))
       {
         final SupplyChainEventType aEvent = new SupplyChainEventType ();
@@ -942,7 +880,8 @@ final class CiiD25AInvoiceWriter
 
     // The first payment means carries BT-81 / BT-82, the card, the payer account and the first
     // credit transfer. Each further credit transfer gets its own payment means with its code.
-    final TradeSettlementPaymentMeansType aFirst = _paymentMeans (aPI.getPaymentMeansCode (), aPI.getPaymentMeansText ());
+    final TradeSettlementPaymentMeansType aFirst = _paymentMeans (aPI.getPaymentMeansCode (),
+                                                                  aPI.getPaymentMeansText ());
     aHTS.addSpecifiedTradeSettlementPaymentMeans (aFirst);
 
     final PhinvoicePaymentCard aCard = aPI.getPaymentCard ();
@@ -1060,7 +999,8 @@ final class CiiD25AInvoiceWriter
     return ret;
   }
 
-  private void _thirdPartyCharges (@NonNull final PhinvoiceInvoice aInvoice, @NonNull final HeaderTradeSettlementType aHTS)
+  private void _thirdPartyCharges (@NonNull final PhinvoiceInvoice aInvoice,
+                                   @NonNull final HeaderTradeSettlementType aHTS)
   {
     final List <PhinvoiceThirdPartyCharge> aCharges = aInvoice.getDocumentTotals ().thirdPartyCharges ();
     if (!m_aFilter.useGroup ("BG-34", aCharges))
@@ -1099,7 +1039,9 @@ final class CiiD25AInvoiceWriter
     {
       // The CII version of BR-53 does not allow BT-6 to be the same as BT-5 (like en16931-ubl2cii)
       if (!m_bRaw && aInvoice.getVatAccountingCurrency ().equals (aInvoice.getCurrency ()))
-        m_aFilter.drop ("BT-6", aInvoice.getVatAccountingCurrency (), "CII does not allow it to be equal to BT-5 (BR-53)");
+        m_aFilter.drop ("BT-6",
+                        aInvoice.getVatAccountingCurrency (),
+                        "CII does not allow it to be equal to BT-5 (BR-53)");
       else
         ret.setTaxCurrencyCode (aInvoice.getVatAccountingCurrency ());
     }
@@ -1118,9 +1060,7 @@ final class CiiD25AInvoiceWriter
       for (final PhinvoiceDocumentCharge aDC : aInvoice.documentCharges ())
         ret.addSpecifiedTradeAllowanceCharge (_documentCharge (aDC));
     final PhinvoicePaymentInstructions aPI = aInvoice.getPaymentInstructions ();
-    _paymentTerms (aInvoice,
-                   aPI != null && m_aFilter.isAllowed ("BG-19") ? aPI.getDirectDebit () : null,
-                   ret);
+    _paymentTerms (aInvoice, aPI != null && m_aFilter.isAllowed ("BG-19") ? aPI.getDirectDebit () : null, ret);
     _thirdPartyCharges (aInvoice, ret);
     ret.setSpecifiedTradeSettlementHeaderMonetarySummation (_totals (aInvoice));
     if (m_aFilter.useGroup ("BG-3", aInvoice.precedingInvoiceRefs ()))
@@ -1128,7 +1068,9 @@ final class CiiD25AInvoiceWriter
         if (!m_aFilter.use ("BT-25", aRef.getNumber ()))
         {
           if (aRef.getNumber () == null)
-            m_aFilter.drop ("BG-3", aRef.getIssueDate (), "the mandatory preceding invoice reference (BT-25) is missing");
+            m_aFilter.drop ("BG-3",
+                            aRef.getIssueDate (),
+                            "the mandatory preceding invoice reference (BT-25) is missing");
         }
         else
         {
@@ -1158,9 +1100,13 @@ final class CiiD25AInvoiceWriter
     else
     {
       if (aInvoice.getVatExchangeRateTargetCurrency () != null)
-        m_aFilter.drop ("BT-167-1", aInvoice.getVatExchangeRateTargetCurrency (), "the exchange rate (BT-167) is missing");
+        m_aFilter.drop ("BT-167-1",
+                        aInvoice.getVatExchangeRateTargetCurrency (),
+                        "the exchange rate (BT-167) is missing");
       if (aInvoice.getVatExchangeRateSourceCurrency () != null)
-        m_aFilter.drop ("BT-167-2", aInvoice.getVatExchangeRateSourceCurrency (), "the exchange rate (BT-167) is missing");
+        m_aFilter.drop ("BT-167-2",
+                        aInvoice.getVatExchangeRateSourceCurrency (),
+                        "the exchange rate (BT-167) is missing");
     }
     return ret;
   }
@@ -1201,7 +1147,10 @@ final class CiiD25AInvoiceWriter
         else
           if (aAttr.getValueUnit () != null)
             m_aFilter.drop ("BT-212", aAttr.getValueUnit (), "the numeric item attribute value is missing");
-        if (!aPC.getDescription ().isEmpty () || !aPC.getValue ().isEmpty () || aPC.getTypeCode () != null || aPC.getValueMeasure () != null)
+        if (!aPC.getDescription ().isEmpty () ||
+            !aPC.getValue ().isEmpty () ||
+            aPC.getTypeCode () != null ||
+            aPC.getValueMeasure () != null)
           ret.addApplicableProductCharacteristic (aPC);
       }
     for (final PhinvoiceItemClassification aIC : aItem.classifications ())
@@ -1227,7 +1176,8 @@ final class CiiD25AInvoiceWriter
   }
 
   @NonNull
-  private static ReferencedDocumentType _lineReference (@Nullable final String sDocumentID, @Nullable final String sLineID)
+  private static ReferencedDocumentType _lineReference (@Nullable final String sDocumentID,
+                                                        @Nullable final String sLineID)
   {
     final ReferencedDocumentType ret = new ReferencedDocumentType ();
     if (sDocumentID != null)
@@ -1245,12 +1195,14 @@ final class CiiD25AInvoiceWriter
     final boolean bSalesOrderLine = m_aFilter.use ("BT-201", aLine.getSalesOrderLineReference ());
     if (bSalesOrder || bSalesOrderLine)
       ret.setSellerOrderReferencedDocument (_lineReference (bSalesOrder ? aLine.getSalesOrderReference () : null,
-                                                            bSalesOrderLine ? aLine.getSalesOrderLineReference () : null));
+                                                            bSalesOrderLine ? aLine.getSalesOrderLineReference ()
+                                                                            : null));
     final boolean bPurchaseOrder = m_aFilter.use ("BT-188", aLine.getPurchaseOrderReference ());
     final boolean bPurchaseOrderLine = m_aFilter.use ("BT-132", aLine.getPurchaseOrderLineRef ());
     if (bPurchaseOrder || bPurchaseOrderLine)
       ret.setBuyerOrderReferencedDocument (_lineReference (bPurchaseOrder ? aLine.getPurchaseOrderReference () : null,
-                                                           bPurchaseOrderLine ? aLine.getPurchaseOrderLineRef () : null));
+                                                           bPurchaseOrderLine ? aLine.getPurchaseOrderLineRef ()
+                                                                              : null));
     final PhinvoicePriceDetails aPrice = aLine.getPrice ();
     if (aPrice != null && m_aFilter.useGroup ("BG-29", "price details"))
     {
@@ -1268,7 +1220,9 @@ final class CiiD25AInvoiceWriter
       }
       else
         if (m_aFilter.use ("BT-147", aPrice.getDiscount ()))
-          m_aFilter.drop ("BT-147", aPrice.getDiscount (), "CII carries the discount only with the gross price (BT-148)");
+          m_aFilter.drop ("BT-147",
+                          aPrice.getDiscount (),
+                          "CII carries the discount only with the gross price (BT-148)");
       final TradePriceType aNet = new TradePriceType ();
       if (m_aFilter.use ("BT-146", aPrice.getNetPrice ()))
         aNet.addChargeAmount (_amount (aPrice.getNetPrice ()));
@@ -1305,7 +1259,13 @@ final class CiiD25AInvoiceWriter
                                         "BT-185",
                                         "BT-186",
                                         "BG-38",
-                                        new String [] { "BT-203", "BT-204", "BT-205", "BT-206", "BT-207", "BT-208", "BT-209" }));
+                                        new String [] { "BT-203",
+                                                        "BT-204",
+                                                        "BT-205",
+                                                        "BT-206",
+                                                        "BT-207",
+                                                        "BT-208",
+                                                        "BT-209" }));
       if (m_aFilter.use ("BT-187", aLD.getActualDeliveryDate ()))
       {
         final SupplyChainEventType aEvent = new SupplyChainEventType ();
@@ -1317,17 +1277,21 @@ final class CiiD25AInvoiceWriter
     final boolean bDespatchLine = m_aFilter.use ("BT-190", aLine.getDespatchAdviceLineReference ());
     if (bDespatch || bDespatchLine)
       ret.setDespatchAdviceReferencedDocument (_lineReference (bDespatch ? aLine.getDespatchAdviceReference () : null,
-                                                               bDespatchLine ? aLine.getDespatchAdviceLineReference () : null));
+                                                               bDespatchLine ? aLine.getDespatchAdviceLineReference ()
+                                                                             : null));
     final boolean bReceiving = m_aFilter.use ("BT-191", aLine.getReceivingAdviceReference ());
     final boolean bReceivingLine = m_aFilter.use ("BT-192", aLine.getReceivingAdviceLineReference ());
     if (bReceiving || bReceivingLine)
-      ret.setReceivingAdviceReferencedDocument (_lineReference (bReceiving ? aLine.getReceivingAdviceReference () : null,
-                                                                bReceivingLine ? aLine.getReceivingAdviceLineReference () : null));
+      ret.setReceivingAdviceReferencedDocument (_lineReference (bReceiving ? aLine.getReceivingAdviceReference ()
+                                                                           : null,
+                                                                bReceivingLine ? aLine.getReceivingAdviceLineReference ()
+                                                                               : null));
     final boolean bDeliveryNote = m_aFilter.use ("BT-198", aLine.getDeliveryNoteReference ());
     final boolean bDeliveryNoteLine = m_aFilter.use ("BT-199", aLine.getDeliveryNoteLineReference ());
     if (bDeliveryNote || bDeliveryNoteLine)
       ret.setDeliveryNoteReferencedDocument (_lineReference (bDeliveryNote ? aLine.getDeliveryNoteReference () : null,
-                                                             bDeliveryNoteLine ? aLine.getDeliveryNoteLineReference () : null));
+                                                             bDeliveryNoteLine ? aLine.getDeliveryNoteLineReference ()
+                                                                               : null));
     return ret;
   }
 
@@ -1417,7 +1381,9 @@ final class CiiD25AInvoiceWriter
         if (!m_aFilter.use ("BT-217", aRef.getNumber ()))
         {
           if (aRef.getNumber () == null)
-            m_aFilter.drop ("BG-39", aRef.getLineReference (), "the mandatory line-level preceding invoice reference (BT-217) is missing");
+            m_aFilter.drop ("BG-39",
+                            aRef.getLineReference (),
+                            "the mandatory line-level preceding invoice reference (BT-217) is missing");
         }
         else
         {

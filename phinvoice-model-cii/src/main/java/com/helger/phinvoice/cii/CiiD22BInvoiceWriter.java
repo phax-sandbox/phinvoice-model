@@ -27,52 +27,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.en16931.basics.EEN16931DateFormatCode;
 import com.helger.en16931.basics.codelist.EN16931CodeLists;
-import com.helger.phinvoice.model.PhinvoiceAdvancePayment;
-import com.helger.phinvoice.model.PhinvoiceAttachment;
-import com.helger.phinvoice.model.PhinvoiceBuyer;
-import com.helger.phinvoice.model.PhinvoiceContact;
-import com.helger.phinvoice.model.PhinvoiceCreditTransfer;
-import com.helger.phinvoice.model.PhinvoiceDeliveryInformation;
-import com.helger.phinvoice.model.PhinvoiceDeliveryTerms;
-import com.helger.phinvoice.model.PhinvoiceDirectDebit;
-import com.helger.phinvoice.model.PhinvoiceDocumentAllowance;
-import com.helger.phinvoice.model.PhinvoiceDocumentCharge;
-import com.helger.phinvoice.model.PhinvoiceDocumentTotals;
-import com.helger.phinvoice.model.PhinvoiceEarlyPaymentDiscount;
-import com.helger.phinvoice.model.PhinvoiceIdentifier;
-import com.helger.phinvoice.model.PhinvoiceIncludedProduct;
-import com.helger.phinvoice.model.PhinvoiceIncludedTax;
-import com.helger.phinvoice.model.PhinvoiceInvoice;
-import com.helger.phinvoice.model.PhinvoiceInvoiceLine;
-import com.helger.phinvoice.model.PhinvoiceInvoiceNote;
-import com.helger.phinvoice.model.PhinvoiceInvoicingPeriod;
-import com.helger.phinvoice.model.PhinvoiceItem;
-import com.helger.phinvoice.model.PhinvoiceItemAttribute;
-import com.helger.phinvoice.model.PhinvoiceItemClassification;
-import com.helger.phinvoice.model.PhinvoiceLatePaymentPenalty;
-import com.helger.phinvoice.model.PhinvoiceLineAllowance;
-import com.helger.phinvoice.model.PhinvoiceLineCharge;
-import com.helger.phinvoice.model.PhinvoiceLineDelivery;
-import com.helger.phinvoice.model.PhinvoiceLinePrecedingInvoiceRef;
-import com.helger.phinvoice.model.PhinvoiceLineVat;
-import com.helger.phinvoice.model.PhinvoiceLogisticsServiceCharge;
-import com.helger.phinvoice.model.PhinvoicePayee;
-import com.helger.phinvoice.model.PhinvoicePaymentCard;
-import com.helger.phinvoice.model.PhinvoicePaymentInstructions;
-import com.helger.phinvoice.model.PhinvoicePaymentTerms;
-import com.helger.phinvoice.model.PhinvoicePostalAddress;
-import com.helger.phinvoice.model.PhinvoicePrecedingInvoiceRef;
-import com.helger.phinvoice.model.PhinvoicePriceAllowanceCharge;
-import com.helger.phinvoice.model.PhinvoicePriceDetails;
-import com.helger.phinvoice.model.PhinvoiceProductInstance;
-import com.helger.phinvoice.model.PhinvoiceReferencedDocument;
-import com.helger.phinvoice.model.PhinvoiceSeller;
-import com.helger.phinvoice.model.PhinvoiceSellerTaxRepresentative;
-import com.helger.phinvoice.model.PhinvoiceSupportingDocument;
-import com.helger.phinvoice.model.PhinvoiceTaxCurrencyExchange;
-import com.helger.phinvoice.model.PhinvoiceThirdPartyCharge;
-import com.helger.phinvoice.model.PhinvoiceTradeParty;
-import com.helger.phinvoice.model.PhinvoiceVatBreakdown;
+import com.helger.phinvoice.model.*;
 import com.helger.phinvoice.term.PhinvoiceExtendedTerms;
 import com.helger.phinvoice.term.PhinvoiceExtendedTerms.AddressTerms;
 import com.helger.phinvoice.term.PhinvoiceExtendedTerms.ContactTerms;
@@ -84,58 +39,7 @@ import un.unece.uncefact.data.standard.cii.d22b.CrossIndustryInvoiceType;
 import un.unece.uncefact.data.standard.cii.d22b.qdt.AllowanceChargeReasonCodeType;
 import un.unece.uncefact.data.standard.cii.d22b.qdt.FormattedDateTimeType;
 import un.unece.uncefact.data.standard.cii.d22b.qdt.PartyRoleCodeType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.AdvancePaymentType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.CreditorFinancialAccountType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.CreditorFinancialInstitutionType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.DebtorFinancialAccountType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.DebtorFinancialInstitutionType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.DocumentContextParameterType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.DocumentLineDocumentType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.ExchangedDocumentContextType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.ExchangedDocumentType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.FinancialAdjustmentType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.HeaderTradeAgreementType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.HeaderTradeDeliveryType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.HeaderTradeSettlementType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.LegalOrganizationType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.LineTradeAgreementType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.LineTradeDeliveryType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.LineTradeSettlementType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.LogisticsServiceChargeType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.LogisticsTransportMovementType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.NoteType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.ProcuringProjectType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.ProductCharacteristicType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.ProductClassificationType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.ReferencedDocumentType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.ReferencedProductType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.SpecifiedPeriodType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.SupplyChainConsignmentType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.SupplyChainEventType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.SupplyChainTradeLineItemType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.SupplyChainTradeTransactionType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TaxRegistrationType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeAccountingAccountType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeAddressType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeAllowanceChargeType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeContactType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeCountryType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeCurrencyExchangeType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeDeliveryTermsType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeLocationType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradePartyType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradePaymentDiscountTermsType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradePaymentPenaltyTermsType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradePaymentTermsType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradePriceType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeProductInstanceType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeProductType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeSettlementFinancialCardType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeSettlementHeaderMonetarySummationType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeSettlementLineMonetarySummationType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeSettlementPaymentMeansType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.TradeTaxType;
-import un.unece.uncefact.data.standard.cii.d22b.rabie.UniversalCommunicationType;
+import un.unece.uncefact.data.standard.cii.d22b.rabie.*;
 import un.unece.uncefact.data.standard.cii.d22b.udt.AmountType;
 import un.unece.uncefact.data.standard.cii.d22b.udt.BinaryObjectType;
 import un.unece.uncefact.data.standard.cii.d22b.udt.CodeType;
@@ -144,16 +48,15 @@ import un.unece.uncefact.data.standard.cii.d22b.udt.DateType;
 import un.unece.uncefact.data.standard.cii.d22b.udt.IDType;
 import un.unece.uncefact.data.standard.cii.d22b.udt.IndicatorType;
 import un.unece.uncefact.data.standard.cii.d22b.udt.MeasureType;
-import un.unece.uncefact.data.standard.cii.d22b.udt.PercentType;
 import un.unece.uncefact.data.standard.cii.d22b.udt.QuantityType;
 import un.unece.uncefact.data.standard.cii.d22b.udt.TextType;
 
 /**
  * Writes a {@link PhinvoiceInvoice} as CII with the CII D22B JAXB classes, for the targets of EN
  * 16931:2017 (all profiles). It is the inverse of {@link CiiD22BInvoiceReader}. Every value goes
- * through the {@link PhinvoiceTermFilter}, so only the terms that the target allows are written
- * and all other values are reported. With the profiles up to EN 16931 only elements of the CII
- * D16B schema are written. Package-private worker of {@link CiiInvoiceWriter}.
+ * through the {@link PhinvoiceTermFilter}, so only the terms that the target allows are written and
+ * all other values are reported. With the profiles up to EN 16931 only elements of the CII D16B
+ * schema are written. Package-private worker of {@link CiiInvoiceWriter}.
  *
  * @author Philip Helger
  */
@@ -166,35 +69,62 @@ final class CiiD22BInvoiceWriter
   private static final String TAX_SCHEME_FC = "FC";
 
   /**
-   * The Factur-X EXTENDED terms that are a term of EN 16931:2026: if the target has not the Factur-X
-   * term, a value is reported with the term of EN 16931:2026, which is the term of the model.
+   * The Factur-X EXTENDED terms that are a term of EN 16931:2026: if the target has not the
+   * Factur-X term, a value is reported with the term of EN 16931:2026, which is the term of the
+   * model.
    */
-  private static final Map <String, String> EN2026_TERM_OF_EXTENDED_TERM = Map.ofEntries (Map.entry ("BT-X-11", "BT-211"),
-Map.entry ("BT-X-12", "BT-212"),
-Map.entry ("BT-X-21", "BT-188"),
-Map.entry ("BT-X-85", "BT-187"),
-Map.entry ("BT-X-86", "BT-189"),
-Map.entry ("BT-X-87", "BT-190"),
-Map.entry ("BT-X-89", "BT-191"),
-Map.entry ("BT-X-90", "BT-192"),
-Map.entry ("BT-X-92", "BT-198"),
-Map.entry ("BT-X-93", "BT-199"),
-Map.entry ("BT-X-96", "BT-194"),
-Map.entry ("BT-X-97", "BT-195"),
-Map.entry ("BT-X-202", "BT-197"),
-Map.entry ("BT-X-276", "BT-181"),
-Map.entry ("BT-X-280", "BT-182"),
-Map.entry ("BT-X-281", "BT-183"),
-Map.entry ("BT-X-282", "BT-170"),
-Map.entry ("BT-X-286", "BT-171"),
-Map.entry ("BT-X-287", "BT-172"),
-Map.entry ("BT-X-331", "BT-217"),
-Map.entry ("BT-X-332", "BT-219"),
-Map.entry ("BT-X-333", "BT-218"),
-Map.entry ("BT-X-537", "BT-200"),
-Map.entry ("BT-X-538", "BT-201"),
-Map.entry ("BT-X-540", "BT-220"),
-Map.entry ("BT-X-555", "BT-202"));
+  private static final Map <String, String> EN2026_TERM_OF_EXTENDED_TERM = Map.ofEntries (Map.entry ("BT-X-11",
+                                                                                                     "BT-211"),
+                                                                                          Map.entry ("BT-X-12",
+                                                                                                     "BT-212"),
+                                                                                          Map.entry ("BT-X-21",
+                                                                                                     "BT-188"),
+                                                                                          Map.entry ("BT-X-85",
+                                                                                                     "BT-187"),
+                                                                                          Map.entry ("BT-X-86",
+                                                                                                     "BT-189"),
+                                                                                          Map.entry ("BT-X-87",
+                                                                                                     "BT-190"),
+                                                                                          Map.entry ("BT-X-89",
+                                                                                                     "BT-191"),
+                                                                                          Map.entry ("BT-X-90",
+                                                                                                     "BT-192"),
+                                                                                          Map.entry ("BT-X-92",
+                                                                                                     "BT-198"),
+                                                                                          Map.entry ("BT-X-93",
+                                                                                                     "BT-199"),
+                                                                                          Map.entry ("BT-X-96",
+                                                                                                     "BT-194"),
+                                                                                          Map.entry ("BT-X-97",
+                                                                                                     "BT-195"),
+                                                                                          Map.entry ("BT-X-202",
+                                                                                                     "BT-197"),
+                                                                                          Map.entry ("BT-X-276",
+                                                                                                     "BT-181"),
+                                                                                          Map.entry ("BT-X-280",
+                                                                                                     "BT-182"),
+                                                                                          Map.entry ("BT-X-281",
+                                                                                                     "BT-183"),
+                                                                                          Map.entry ("BT-X-282",
+                                                                                                     "BT-170"),
+                                                                                          Map.entry ("BT-X-286",
+                                                                                                     "BT-171"),
+                                                                                          Map.entry ("BT-X-287",
+                                                                                                     "BT-172"),
+                                                                                          Map.entry ("BT-X-331",
+                                                                                                     "BT-217"),
+                                                                                          Map.entry ("BT-X-332",
+                                                                                                     "BT-219"),
+                                                                                          Map.entry ("BT-X-333",
+                                                                                                     "BT-218"),
+                                                                                          Map.entry ("BT-X-537",
+                                                                                                     "BT-200"),
+                                                                                          Map.entry ("BT-X-538",
+                                                                                                     "BT-201"),
+                                                                                          Map.entry ("BT-X-540",
+                                                                                                     "BT-220"),
+                                                                                          Map.entry ("BT-X-555",
+                                                                                                     "BT-202"));
 
   private final PhinvoiceTermFilter m_aFilter;
   private final boolean m_bRaw;
@@ -322,8 +252,9 @@ Map.entry ("BT-X-555", "BT-202"));
   }
 
   /**
-   * The term to use for a Factur-X EXTENDED term: the term itself if the target allows it, otherwise
-   * the term of EN 16931:2026 if there is one, so that a dropped value is reported with that.
+   * The term to use for a Factur-X EXTENDED term: the term itself if the target allows it,
+   * otherwise the term of EN 16931:2026 if there is one, so that a dropped value is reported with
+   * that.
    */
   @NonNull
   private String _extendedTerm (@NonNull final String sTermID)
@@ -338,10 +269,12 @@ Map.entry ("BT-X-555", "BT-202"));
   }
 
   /**
-   * Like {@link PhinvoiceTermFilter#use(String, Object)}, but for a position of the profile EXTENDED
-   * that may have no such term: a value for a missing term is reported as not written.
+   * Like {@link PhinvoiceTermFilter#use(String, Object)}, but for a position of the profile
+   * EXTENDED that may have no such term: a value for a missing term is reported as not written.
    */
-  private boolean _useSlot (@Nullable final String sTermID, @Nullable final Object aValue, @Nullable final String sGroupID)
+  private boolean _useSlot (@Nullable final String sTermID,
+                            @Nullable final Object aValue,
+                            @Nullable final String sGroupID)
   {
     if (sTermID != null)
       return _useExtended (sTermID, aValue);
@@ -468,7 +401,7 @@ Map.entry ("BT-X-555", "BT-202"));
   {
     for (final PhinvoiceIdentifier aID : aTaxRegistrations)
     {
-      final boolean bVat = CiiD22BInvoiceReader.TAX_SCHEME_VAT.equalsIgnoreCase (aID.getSchemeID ());
+      final boolean bVat = AbstractCiiInvoiceReader.TAX_SCHEME_VAT.equalsIgnoreCase (aID.getSchemeID ());
       if (_useSlot (bVat ? aTerms.vatID () : aTerms.taxNumber (), aID.getValue (), aTerms.group ()))
         _taxRegistration (aID.getValue (), aID.getSchemeID () != null ? aID.getSchemeID () : TAX_SCHEME_FC, aTP);
     }
@@ -635,7 +568,8 @@ Map.entry ("BT-X-555", "BT-202"));
                                      @NonNull final String sGroup,
                                      @NonNull final String [] aTerms)
   {
-    // Terms: calculated amount, type code, exemption reason, category code, exemption reason code, rate
+    // Terms: calculated amount, type code, exemption reason, category code, exemption reason code,
+    // rate
     if (aTax == null || aTax.isEmpty () || !m_aFilter.useGroup (sGroup, "included tax"))
       return null;
     final TradeTaxType ret = new TradeTaxType ();
@@ -710,7 +644,7 @@ Map.entry ("BT-X-555", "BT-202"));
                                          "BT-40"));
     _electronicAddress (aSeller.getElectronicAddress (), "BT-34", ret);
     if (m_aFilter.use ("BT-31", aSeller.getVatIdentifier ()))
-      _taxRegistration (aSeller.getVatIdentifier (), CiiD22BInvoiceReader.TAX_SCHEME_VAT, ret);
+      _taxRegistration (aSeller.getVatIdentifier (), AbstractCiiInvoiceReader.TAX_SCHEME_VAT, ret);
     if (m_aFilter.use ("BT-32", aSeller.getTaxRegistration ()))
     {
       // BT-32-1 is new in EN 16931:2026 - CII D22B always uses "FC"
@@ -721,7 +655,8 @@ Map.entry ("BT-X-555", "BT-202"));
     // Factur-X EXTENDED
     if (m_aFilter.use ("BT-X-543", aSeller.getRoleCode ()))
       ret.addRoleCode (new PartyRoleCodeType (aSeller.getRoleCode ()));
-    final TradeAddressType aLegalAddress = _address (aSeller.getLegalAddress (), PhinvoiceExtendedTerms.SELLER.legalAddress ());
+    final TradeAddressType aLegalAddress = _address (aSeller.getLegalAddress (),
+                                                     PhinvoiceExtendedTerms.SELLER.legalAddress ());
     if (aLegalAddress != null)
       _legalOrganisation (ret).setPostalTradeAddress (aLegalAddress);
     m_aFilter.dropAdditionalTerms (aSeller.additionalTerms ());
@@ -755,13 +690,14 @@ Map.entry ("BT-X-555", "BT-202"));
                                          "BT-55"));
     _electronicAddress (aBuyer.getElectronicAddress (), "BT-49", ret);
     if (m_aFilter.use ("BT-48", aBuyer.getVatIdentifier ()))
-      _taxRegistration (aBuyer.getVatIdentifier (), CiiD22BInvoiceReader.TAX_SCHEME_VAT, ret);
+      _taxRegistration (aBuyer.getVatIdentifier (), AbstractCiiInvoiceReader.TAX_SCHEME_VAT, ret);
     // Factur-X EXTENDED
     if (m_aFilter.use ("BT-X-544", aBuyer.getRoleCode ()))
       ret.addRoleCode (new PartyRoleCodeType (aBuyer.getRoleCode ()));
     if (m_aFilter.use ("BT-X-334", aBuyer.getAdditionalLegalInfo ()))
       ret.addDescription (new TextType (aBuyer.getAdditionalLegalInfo ()));
-    final TradeAddressType aLegalAddress = _address (aBuyer.getLegalAddress (), PhinvoiceExtendedTerms.BUYER.legalAddress ());
+    final TradeAddressType aLegalAddress = _address (aBuyer.getLegalAddress (),
+                                                     PhinvoiceExtendedTerms.BUYER.legalAddress ());
     if (aLegalAddress != null)
       _legalOrganisation (ret).setPostalTradeAddress (aLegalAddress);
     m_aFilter.dropAdditionalTerms (aBuyer.additionalTerms ());
@@ -826,7 +762,7 @@ Map.entry ("BT-X-555", "BT-202"));
                                          "BT-68",
                                          "BT-69"));
     if (m_aFilter.use ("BT-63", aTaxRep.getVatIdentifier ()))
-      _taxRegistration (aTaxRep.getVatIdentifier (), CiiD22BInvoiceReader.TAX_SCHEME_VAT, ret);
+      _taxRegistration (aTaxRep.getVatIdentifier (), AbstractCiiInvoiceReader.TAX_SCHEME_VAT, ret);
     // Factur-X EXTENDED
     final PartyTerms aTerms = PhinvoiceExtendedTerms.SELLER_TAX_REPRESENTATIVE;
     if (m_aFilter.use (aTerms.id (), aTaxRep.getID ()))
@@ -935,7 +871,9 @@ Map.entry ("BT-X-555", "BT-202"));
     if (!m_aFilter.use ("BT-122", aDoc.getReference ()))
     {
       if (aDoc.getReference () == null && !aDoc.isEmpty ())
-        m_aFilter.drop ("BG-24", aDoc.getDescription (), "the mandatory supporting document reference (BT-122) is missing");
+        m_aFilter.drop ("BG-24",
+                        aDoc.getDescription (),
+                        "the mandatory supporting document reference (BT-122) is missing");
       return;
     }
 
@@ -998,10 +936,12 @@ Map.entry ("BT-X-555", "BT-202"));
     ret.setContractReferencedDocument (_documentWithDate (ret.getContractReferencedDocument (),
                                                           aInvoice.getContractDate (),
                                                           "BT-X-148"));
-    if (ret.getContractReferencedDocument () != null && m_aFilter.use ("BT-X-405", aInvoice.getContractReferenceTypeCode ()))
+    if (ret.getContractReferencedDocument () != null &&
+        m_aFilter.use ("BT-X-405", aInvoice.getContractReferenceTypeCode ()))
       ret.getContractReferencedDocument ().setReferenceTypeCode (aInvoice.getContractReferenceTypeCode ());
     // Factur-X EXTENDED
-    ret.setQuotationReferencedDocument (_referencedDocument (aInvoice.getQuotationReference (), PhinvoiceExtendedTerms.QUOTATION));
+    ret.setQuotationReferencedDocument (_referencedDocument (aInvoice.getQuotationReference (),
+                                                             PhinvoiceExtendedTerms.QUOTATION));
     for (final PhinvoiceReferencedDocument aDoc : aInvoice.ultimateCustomerOrderReferences ())
     {
       final ReferencedDocumentType aRD = _referencedDocument (aDoc, PhinvoiceExtendedTerms.ULTIMATE_CUSTOMER_ORDER);
@@ -1010,8 +950,9 @@ Map.entry ("BT-X-555", "BT-202"));
     }
     ret.setSalesAgentTradeParty (_tradeParty (aInvoice.getSalesAgent (), PhinvoiceExtendedTerms.SALES_AGENT));
     ret.setBuyerTaxRepresentativeTradeParty (_tradeParty (aInvoice.getBuyerTaxRepresentative (),
-                                                         PhinvoiceExtendedTerms.BUYER_TAX_REPRESENTATIVE));
-    ret.setProductEndUserTradeParty (_tradeParty (aInvoice.getProductEndUser (), PhinvoiceExtendedTerms.PRODUCT_END_USER));
+                                                          PhinvoiceExtendedTerms.BUYER_TAX_REPRESENTATIVE));
+    ret.setProductEndUserTradeParty (_tradeParty (aInvoice.getProductEndUser (),
+                                                  PhinvoiceExtendedTerms.PRODUCT_END_USER));
     ret.setBuyerAgentTradeParty (_tradeParty (aInvoice.getBuyerAgent (), PhinvoiceExtendedTerms.BUYER_AGENT));
     ret.setApplicableTradeDeliveryTerms (_deliveryTerms (aInvoice.getDeliveryTerms (),
                                                          "BG-X-22",
@@ -1028,7 +969,9 @@ Map.entry ("BT-X-555", "BT-202"));
                              EN16931CodeLists.DOCUMENT_TYPE_CODE_ORIGINATOR_DOCUMENT,
                              null,
                              ret);
-      _documentWithDate (_getLast (ret.getAdditionalReferencedDocument ()), aInvoice.getTenderOrLotReferenceDate (), "BT-X-556");
+      _documentWithDate (_getLast (ret.getAdditionalReferencedDocument ()),
+                         aInvoice.getTenderOrLotReferenceDate (),
+                         "BT-X-556");
     }
     final PhinvoiceIdentifier aObjectID = aInvoice.getInvoicedObjectIdentifier ();
     if (_useIdentifier (aObjectID, "BT-18", "BT-18-1"))
@@ -1037,7 +980,9 @@ Map.entry ("BT-X-555", "BT-202"));
                              EN16931CodeLists.DOCUMENT_TYPE_CODE_OBJECT_DOCUMENT,
                              m_aFilter.use ("BT-18-1", aObjectID.getSchemeID ()) ? aObjectID.getSchemeID () : null,
                              ret);
-      _documentWithDate (_getLast (ret.getAdditionalReferencedDocument ()), aInvoice.getInvoicedObjectDate (), "BT-X-557");
+      _documentWithDate (_getLast (ret.getAdditionalReferencedDocument ()),
+                         aInvoice.getInvoicedObjectDate (),
+                         "BT-X-557");
     }
     if (m_aFilter.use ("BT-11", aInvoice.getProjectReference ()))
     {
@@ -1045,7 +990,8 @@ Map.entry ("BT-X-555", "BT-202"));
       // any case, so the project name of the model is kept; without one BT-11 is repeated
       final ProcuringProjectType aProject = new ProcuringProjectType ();
       aProject.setID (aInvoice.getProjectReference ());
-      aProject.setName (aInvoice.getProjectName () != null ? aInvoice.getProjectName () : aInvoice.getProjectReference ());
+      aProject.setName (aInvoice.getProjectName () != null ? aInvoice.getProjectName () : aInvoice
+                                                                                                  .getProjectReference ());
       ret.setSpecifiedProcuringProject (aProject);
     }
     else
@@ -1076,7 +1022,10 @@ Map.entry ("BT-X-555", "BT-202"));
                                          aAddressTerms[4],
                                          aAddressTerms[5],
                                          aAddressTerms[6]));
-    if (ret.getID ().isEmpty () && ret.getGlobalID ().isEmpty () && ret.getName () == null && ret.getPostalTradeAddress () == null)
+    if (ret.getID ().isEmpty () &&
+        ret.getGlobalID ().isEmpty () &&
+        ret.getName () == null &&
+        ret.getPostalTradeAddress () == null)
       return null;
     return ret;
   }
@@ -1095,7 +1044,13 @@ Map.entry ("BT-X-555", "BT-202"));
                                         "BT-70",
                                         "BT-71",
                                         "BG-15",
-                                        new String [] { "BT-75", "BT-76", "BT-165", "BT-77", "BT-78", "BT-79", "BT-80" }));
+                                        new String [] { "BT-75",
+                                                        "BT-76",
+                                                        "BT-165",
+                                                        "BT-77",
+                                                        "BT-78",
+                                                        "BT-79",
+                                                        "BT-80" }));
       if (m_aFilter.use ("BT-72", aDI.getActualDeliveryDate ()))
       {
         final SupplyChainEventType aEvent = new SupplyChainEventType ();
@@ -1105,11 +1060,11 @@ Map.entry ("BT-X-555", "BT-202"));
       // Factur-X EXTENDED
       final PartyTerms aTerms = PhinvoiceExtendedTerms.SHIP_TO;
       final PhinvoiceTradeParty aExtras = new PhinvoiceTradeParty ().setRoleCode (aDI.getRoleCode ())
-                                                                     .setLegalRegistration (aDI.getLegalRegistration ())
-                                                                     .setTradingName (aDI.getTradingName ())
-                                                                     .setLegalAddress (aDI.getLegalAddress ())
-                                                                     .setContact (aDI.getContact ())
-                                                                     .setElectronicAddress (aDI.getElectronicAddress ());
+                                                                    .setLegalRegistration (aDI.getLegalRegistration ())
+                                                                    .setTradingName (aDI.getTradingName ())
+                                                                    .setLegalAddress (aDI.getLegalAddress ())
+                                                                    .setContact (aDI.getContact ())
+                                                                    .setElectronicAddress (aDI.getElectronicAddress ());
       aExtras.taxRegistrations ().addAll (aDI.taxRegistrations ());
       if (!aExtras.isEmpty ())
       {
@@ -1145,7 +1100,8 @@ Map.entry ("BT-X-555", "BT-202"));
                                                               aInvoice.getDeliveryNoteDate (),
                                                               "BT-X-203"));
     // Factur-X EXTENDED
-    ret.setUltimateShipToTradeParty (_tradeParty (aInvoice.getUltimateShipTo (), PhinvoiceExtendedTerms.ULTIMATE_SHIP_TO));
+    ret.setUltimateShipToTradeParty (_tradeParty (aInvoice.getUltimateShipTo (),
+                                                  PhinvoiceExtendedTerms.ULTIMATE_SHIP_TO));
     ret.setShipFromTradeParty (_tradeParty (aInvoice.getShipFrom (), PhinvoiceExtendedTerms.SHIP_FROM));
     if (m_aFilter.use ("BT-X-152", aInvoice.getTransportModeCode ()) && m_aFilter.useGroup ("BG-X-24", "consignment"))
     {
@@ -1387,7 +1343,8 @@ Map.entry ("BT-X-555", "BT-202"));
   {
     if (m_aFilter.isAllowed ("BT-X-275"))
     {
-      // Factur-X EXTENDED: one CII payment terms per payment terms of the model, each with at most one
+      // Factur-X EXTENDED: one CII payment terms per payment terms of the model, each with at most
+      // one
       // discount and one penalty
       for (final PhinvoicePaymentTerms aPT : aInvoice.paymentTerms ())
       {
@@ -1498,7 +1455,8 @@ Map.entry ("BT-X-555", "BT-202"));
 
     // The first payment means carries BT-81 / BT-82, the card, the payer account and the first
     // credit transfer. Each further credit transfer gets its own payment means with its code.
-    final TradeSettlementPaymentMeansType aFirst = _paymentMeans (aPI.getPaymentMeansCode (), aPI.getPaymentMeansText ());
+    final TradeSettlementPaymentMeansType aFirst = _paymentMeans (aPI.getPaymentMeansCode (),
+                                                                  aPI.getPaymentMeansText ());
     aHTS.addSpecifiedTradeSettlementPaymentMeans (aFirst);
 
     final PhinvoicePaymentCard aCard = aPI.getPaymentCard ();
@@ -1616,7 +1574,8 @@ Map.entry ("BT-X-555", "BT-202"));
     return ret;
   }
 
-  private void _thirdPartyCharges (@NonNull final PhinvoiceInvoice aInvoice, @NonNull final HeaderTradeSettlementType aHTS)
+  private void _thirdPartyCharges (@NonNull final PhinvoiceInvoice aInvoice,
+                                   @NonNull final HeaderTradeSettlementType aHTS)
   {
     final List <PhinvoiceThirdPartyCharge> aCharges = aInvoice.getDocumentTotals ().thirdPartyCharges ();
     if (!m_aFilter.useGroup ("BG-34", aCharges))
@@ -1655,7 +1614,9 @@ Map.entry ("BT-X-555", "BT-202"));
     {
       // The CII version of BR-53 does not allow BT-6 to be the same as BT-5 (like en16931-ubl2cii)
       if (!m_bRaw && aInvoice.getVatAccountingCurrency ().equals (aInvoice.getCurrency ()))
-        m_aFilter.drop ("BT-6", aInvoice.getVatAccountingCurrency (), "CII does not allow it to be equal to BT-5 (BR-53)");
+        m_aFilter.drop ("BT-6",
+                        aInvoice.getVatAccountingCurrency (),
+                        "CII does not allow it to be equal to BT-5 (BR-53)");
       else
         ret.setTaxCurrencyCode (aInvoice.getVatAccountingCurrency ());
     }
@@ -1678,9 +1639,7 @@ Map.entry ("BT-X-555", "BT-202"));
       for (final PhinvoiceDocumentCharge aDC : aInvoice.documentCharges ())
         ret.addSpecifiedTradeAllowanceCharge (_documentCharge (aDC));
     final PhinvoicePaymentInstructions aPI = aInvoice.getPaymentInstructions ();
-    _paymentTerms (aInvoice,
-                   aPI != null && m_aFilter.isAllowed ("BG-19") ? aPI.getDirectDebit () : null,
-                   ret);
+    _paymentTerms (aInvoice, aPI != null && m_aFilter.isAllowed ("BG-19") ? aPI.getDirectDebit () : null, ret);
     _thirdPartyCharges (aInvoice, ret);
     ret.setSpecifiedTradeSettlementHeaderMonetarySummation (_totals (aInvoice));
     if (m_aFilter.useGroup ("BG-3", aInvoice.precedingInvoiceRefs ()))
@@ -1688,7 +1647,9 @@ Map.entry ("BT-X-555", "BT-202"));
         if (!m_aFilter.use ("BT-25", aRef.getNumber ()))
         {
           if (aRef.getNumber () == null)
-            m_aFilter.drop ("BG-3", aRef.getIssueDate (), "the mandatory preceding invoice reference (BT-25) is missing");
+            m_aFilter.drop ("BG-3",
+                            aRef.getIssueDate (),
+                            "the mandatory preceding invoice reference (BT-25) is missing");
         }
         else
         {
@@ -1760,7 +1721,12 @@ Map.entry ("BT-X-555", "BT-202"));
         {
           final TradeTaxType aTT = _includedTax (aTax,
                                                  "BG-X-46",
-                                                 new String [] { "BT-X-293", "BT-X-294", "BT-X-295", "BT-X-296", "BT-X-297", "BT-X-298" });
+                                                 new String [] { "BT-X-293",
+                                                                 "BT-X-294",
+                                                                 "BT-X-295",
+                                                                 "BT-X-296",
+                                                                 "BT-X-297",
+                                                                 "BT-X-298" });
           if (aTT != null)
             aAP.addIncludedTradeTax (aTT);
         }
@@ -1812,7 +1778,10 @@ Map.entry ("BT-X-555", "BT-202"));
         else
           if (aAttr.getValueUnit () != null)
             m_aFilter.drop ("BT-X-12-0", aAttr.getValueUnit (), "the numeric item attribute value is missing");
-        if (!aPC.getDescription ().isEmpty () || !aPC.getValue ().isEmpty () || aPC.getTypeCode () != null || aPC.getValueMeasure () != null)
+        if (!aPC.getDescription ().isEmpty () ||
+            !aPC.getValue ().isEmpty () ||
+            aPC.getTypeCode () != null ||
+            aPC.getValueMeasure () != null)
           ret.addApplicableProductCharacteristic (aPC);
       }
     for (final PhinvoiceItemClassification aIC : aItem.classifications ())
@@ -1921,7 +1890,9 @@ Map.entry ("BT-X-555", "BT-202"));
     else
     {
       if (!bCharge && aPAC.getNonVatTaxCode () != null)
-        m_aFilter.drop ("BT-X-616", aPAC.getNonVatTaxCode (), "an allowance on the gross price has no non-VAT tax code");
+        m_aFilter.drop ("BT-X-616",
+                        aPAC.getNonVatTaxCode (),
+                        "an allowance on the gross price has no non-VAT tax code");
       if (m_aFilter.use (aTerms[3], aPAC.getReasonCode ()))
         ret.setReasonCode (aPAC.getReasonCode ());
     }
@@ -1947,8 +1918,8 @@ Map.entry ("BT-X-555", "BT-202"));
                                                 @NonNull final DocumentTerms aTerms)
   {
     final PhinvoiceReferencedDocument aDoc = new PhinvoiceReferencedDocument ().setIssuerAssignedID (sID)
-                                                                                .setLineID (sLineID)
-                                                                                .setIssueDate (aDate);
+                                                                               .setLineID (sLineID)
+                                                                               .setIssueDate (aDate);
     return _referencedDocument (aDoc, aTerms);
   }
 
@@ -1966,8 +1937,10 @@ Map.entry ("BT-X-555", "BT-202"));
                                                         aLine.getPurchaseOrderLineRef (),
                                                         aLine.getPurchaseOrderDate (),
                                                         PhinvoiceExtendedTerms.LINE_BUYER_ORDER));
-    ret.setQuotationReferencedDocument (_referencedDocument (aLine.getQuotationReference (), PhinvoiceExtendedTerms.LINE_QUOTATION));
-    ret.setContractReferencedDocument (_referencedDocument (aLine.getContractReference (), PhinvoiceExtendedTerms.LINE_CONTRACT));
+    ret.setQuotationReferencedDocument (_referencedDocument (aLine.getQuotationReference (),
+                                                             PhinvoiceExtendedTerms.LINE_QUOTATION));
+    ret.setContractReferencedDocument (_referencedDocument (aLine.getContractReference (),
+                                                            PhinvoiceExtendedTerms.LINE_CONTRACT));
     for (final PhinvoiceReferencedDocument aDoc : aLine.additionalReferencedDocuments ())
     {
       final ReferencedDocumentType aRD = _referencedDocument (aDoc, PhinvoiceExtendedTerms.LINE_ADDITIONAL);
@@ -1976,7 +1949,8 @@ Map.entry ("BT-X-555", "BT-202"));
     }
     for (final PhinvoiceReferencedDocument aDoc : aLine.ultimateCustomerOrderReferences ())
     {
-      final ReferencedDocumentType aRD = _referencedDocument (aDoc, PhinvoiceExtendedTerms.LINE_ULTIMATE_CUSTOMER_ORDER);
+      final ReferencedDocumentType aRD = _referencedDocument (aDoc,
+                                                              PhinvoiceExtendedTerms.LINE_ULTIMATE_CUSTOMER_ORDER);
       if (aRD != null)
         ret.addUltimateCustomerOrderReferencedDocument (aRD);
     }
@@ -1994,7 +1968,8 @@ Map.entry ("BT-X-555", "BT-202"));
       {
         final TradePriceType aGross = new TradePriceType ();
         aGross.addChargeAmount (_amount (aPrice.getGrossPrice ()));
-        // EN 16931 has one allowance (BT-147), Factur-X EXTENDED any number of allowances and charges
+        // EN 16931 has one allowance (BT-147), Factur-X EXTENDED any number of allowances and
+        // charges
         final boolean bExtended = m_aFilter.isAllowed ("BT-X-34");
         int nIndex = 0;
         for (final PhinvoicePriceAllowanceCharge aPAC : aPrice.allowances ())
@@ -2005,7 +1980,11 @@ Map.entry ("BT-X-555", "BT-202"));
           {
             final TradeAllowanceChargeType aAC = _priceAllowanceCharge (aPAC,
                                                                         false,
-                                                                        new String [] { "BT-147", "BT-X-34", "BT-X-35", "BT-X-313", "BT-X-36" });
+                                                                        new String [] { "BT-147",
+                                                                                        "BT-X-34",
+                                                                                        "BT-X-35",
+                                                                                        "BT-X-313",
+                                                                                        "BT-X-36" });
             if (aAC != null)
               aGross.addAppliedTradeAllowanceCharge (aAC);
           }
@@ -2014,7 +1993,11 @@ Map.entry ("BT-X-555", "BT-202"));
         {
           final TradeAllowanceChargeType aAC = _priceAllowanceCharge (aPAC,
                                                                       true,
-                                                                      new String [] { "BT-X-302", "BT-X-300", "BT-X-301", "BT-X-314", "BT-X-303" });
+                                                                      new String [] { "BT-X-302",
+                                                                                      "BT-X-300",
+                                                                                      "BT-X-301",
+                                                                                      "BT-X-314",
+                                                                                      "BT-X-303" });
           if (aAC != null)
             aGross.addAppliedTradeAllowanceCharge (aAC);
         }
@@ -2047,7 +2030,12 @@ Map.entry ("BT-X-555", "BT-202"));
       // BG-X-4
       final TradeTaxType aIncludedTax = _includedTax (aLine.getIncludedTax (),
                                                       "BG-X-4",
-                                                      new String [] { "BT-X-37", "BT-X-38", "BT-X-39", "BT-X-40", "BT-X-41", "BT-X-42" });
+                                                      new String [] { "BT-X-37",
+                                                                      "BT-X-38",
+                                                                      "BT-X-39",
+                                                                      "BT-X-40",
+                                                                      "BT-X-41",
+                                                                      "BT-X-42" });
       if (aIncludedTax != null)
         aNet.addIncludedTradeTax (aIncludedTax);
       ret.setNetPriceProductTradePrice (aNet);
@@ -2074,8 +2062,14 @@ Map.entry ("BT-X-555", "BT-202"));
   {
     final LineTradeDeliveryType ret = new LineTradeDeliveryType ();
     ret.setBilledQuantity (_quantity (aLine.getQuantity (), aLine.getQuantityUnit (), "BT-129", "BT-130"));
-    ret.setChargeFreeQuantity (_quantity (aLine.getChargeFreeQuantity (), aLine.getChargeFreeQuantityUnit (), "BT-X-46", "BT-X-46-0"));
-    ret.setPackageQuantity (_quantity (aLine.getPackageQuantity (), aLine.getPackageQuantityUnit (), "BT-X-47", "BT-X-47-0"));
+    ret.setChargeFreeQuantity (_quantity (aLine.getChargeFreeQuantity (),
+                                          aLine.getChargeFreeQuantityUnit (),
+                                          "BT-X-46",
+                                          "BT-X-46-0"));
+    ret.setPackageQuantity (_quantity (aLine.getPackageQuantity (),
+                                       aLine.getPackageQuantityUnit (),
+                                       "BT-X-47",
+                                       "BT-X-47-0"));
     ret.setPerPackageUnitQuantity (_quantity (aLine.getPerPackageUnitQuantity (),
                                               aLine.getPerPackageUnitQuantityUnit (),
                                               "BT-X-561",
@@ -2087,13 +2081,13 @@ Map.entry ("BT-X-555", "BT-202"));
       // (BG-X-7)
       final PartyTerms aTerms = PhinvoiceExtendedTerms.LINE_SHIP_TO;
       final PhinvoiceTradeParty aParty = new PhinvoiceTradeParty ().setID (aLD.getPartyID ())
-                                                                    .setName (aLD.getPartyName ())
-                                                                    .setRoleCode (aLD.getRoleCode ())
-                                                                    .setLegalRegistration (aLD.getLegalRegistration ())
-                                                                    .setTradingName (aLD.getTradingName ())
-                                                                    .setContact (aLD.getContact ())
-                                                                    .setPostalAddress (aLD.getPostalAddress ())
-                                                                    .setElectronicAddress (aLD.getElectronicAddress ());
+                                                                   .setName (aLD.getPartyName ())
+                                                                   .setRoleCode (aLD.getRoleCode ())
+                                                                   .setLegalRegistration (aLD.getLegalRegistration ())
+                                                                   .setTradingName (aLD.getTradingName ())
+                                                                   .setContact (aLD.getContact ())
+                                                                   .setPostalAddress (aLD.getPostalAddress ())
+                                                                   .setElectronicAddress (aLD.getElectronicAddress ());
       if (aLD.getLocationIdentifier () != null)
         aParty.globalIdentifiers ().add (aLD.getLocationIdentifier ());
       aParty.taxRegistrations ().addAll (aLD.taxRegistrations ());
@@ -2105,7 +2099,8 @@ Map.entry ("BT-X-555", "BT-202"));
         ret.setActualDeliverySupplyChainEvent (aEvent);
       }
     }
-    ret.setUltimateShipToTradeParty (_tradeParty (aLine.getUltimateShipTo (), PhinvoiceExtendedTerms.LINE_ULTIMATE_SHIP_TO));
+    ret.setUltimateShipToTradeParty (_tradeParty (aLine.getUltimateShipTo (),
+                                                  PhinvoiceExtendedTerms.LINE_ULTIMATE_SHIP_TO));
     // BT-X-86 to BT-X-94 (BT-189 to BT-199 in EN 16931:2026)
     ret.setDespatchAdviceReferencedDocument (_lineDocument (aLine.getDespatchAdviceReference (),
                                                             aLine.getDespatchAdviceLineReference (),
@@ -2218,9 +2213,9 @@ Map.entry ("BT-X-555", "BT-202"));
     for (final PhinvoiceLinePrecedingInvoiceRef aRef : aLine.precedingInvoiceRefs ())
     {
       final PhinvoiceReferencedDocument aDoc = new PhinvoiceReferencedDocument ().setIssuerAssignedID (aRef.getNumber ())
-                                                                                  .setLineID (aRef.getLineReference ())
-                                                                                  .setTypeCode (aRef.getTypeCode ())
-                                                                                  .setIssueDate (aRef.getIssueDate ());
+                                                                                 .setLineID (aRef.getLineReference ())
+                                                                                 .setTypeCode (aRef.getTypeCode ())
+                                                                                 .setIssueDate (aRef.getIssueDate ());
       final ReferencedDocumentType aRD = _referencedDocument (aDoc, PhinvoiceExtendedTerms.LINE_PRECEDING_INVOICE);
       if (aRD != null)
         ret.addInvoiceReferencedDocument (aRD);
